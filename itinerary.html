@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picnic Itinerary - Picnic Games</title>
+     <link rel="icon" type="image/png" href="https://www.classicgamesandpuzzles.com/images/Picnic_Basket.gif">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .itinerary-hero {
+            background: linear-gradient(rgba(5, 17, 242, 0.7), rgb(6, 10, 233)), url('https://images.unsplash.com/photo-1505373876331-ff89baa8f5a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 120px 0 60px;
+            margin-top: -76px;
+            margin-bottom: 50px;
+        }
+        .itinerary-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .itinerary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .itinerary-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .itinerary-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 1;
+        }
+            .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: #333;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/PicnicGames-Logo.png" alt="Picnic Games Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="itinerary.html">Itinerary</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="itinerary-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 mb-3">Picnic Itinerary Planner</h1>
+                    <p class="lead">Plan your perfect picnic with our pre-made itineraries</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <!-- Itinerary Types -->
+            <section class="mb-5">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Choose Your Adventure</h2>
+                    <p class="text-muted">Select a pre-made itinerary based on your available time</p>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Half Day Itinerary -->
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card itinerary-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top itinerary-image" alt="Half Day Picnic">
+                                <span class="badge bg-primary itinerary-badge">4-5 Hours</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title">Half Day Picnic</h3>
+                                <p class="card-text">Perfect for a quick getaway with family or friends. Includes a mix of games and relaxation time.</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="far fa-clock text-primary me-2"></i> 4-5 hours total</li>
+                                    <li class="mb-2"><i class="fas fa-gamepad text-primary me-2"></i> 2-3 games</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i> Meal break included</li>
+                                </ul>
+                                <button class="btn btn-outline-primary w-100 mt-3 view-itinerary" data-itinerary="half-day">
+                                    View Itinerary
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Full Day Itinerary -->
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card itinerary-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top itinerary-image" alt="Full Day Picnic">
+                                <span class="badge bg-primary itinerary-badge">6-8 Hours</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title">Full Day Picnic</h3>
+                                <p class="card-text">A complete day of fun with a variety of games, activities, and relaxation time.</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="far fa-clock text-primary me-2"></i> 6-8 hours total</li>
+                                    <li class="mb-2"><i class="fas fa-gamepad text-primary me-2"></i> 4-5 games</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i> Meal and snack breaks</li>
+                                </ul>
+                                <button class="btn btn-primary w-100 mt-3 view-itinerary" data-itinerary="full-day">
+                                    View Itinerary
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kids Party Itinerary -->
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card itinerary-card h-100">
+                            <div class="position-relative">
+                                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top itinerary-image" alt="Kids Party">
+                                <span class="badge bg-primary itinerary-badge">3-4 Hours</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title">Kids Birthday Party</h3>
+                                <p class="card-text">A fun-filled party plan with games and activities perfect for children's birthdays.</p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="far fa-clock text-primary me-2"></i> 3-4 hours total</li>
+                                    <li class="mb-2"><i class="fas fa-gamepad text-primary me-2"></i> 3-4 kids' games</li>
+                                    <li class="mb-2"><i class="fas fa-birthday-cake text-primary me-2"></i> Cake and snack time</li>
+                                </ul>
+                                <button class="btn btn-outline-primary w-100 mt-3 view-itinerary" data-itinerary="kids-party">
+                                    View Itinerary
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Popular Locations -->
+            <section class="mt-5">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Popular Picnic Locations</h2>
+                    <p class="text-muted">Discover some of the best spots for your next picnic adventure</p>
+                </div>
+                <div class="row g-4" id="popularLocations">
+                    <!-- Locations will be dynamically inserted here -->
+                </div>
+                
+                <div class="row g-4" id="popularLocations">
+                    <!-- Locations will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5  style="color: white;">Picnic Games</h5>
+                    <p  style="color: white;">Making family time more fun and memorable with our collection of engaging games and activities.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://web.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/"><i class="fab fa-x"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6  style="color: white;">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white">Home</a></li>
+                        <li class="mb-2"><a href="games.html" class="text-white">Games</a></li>
+                        <li class="mb-2"><a href="itinerary.html" class="text-white">Itinerary</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6 style="color: white;">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="games.html?category=outdoor" class="text-white">Outdoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=indoor" class="text-white">Indoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=kids" class="text-white">Kids Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=family" class="text-white">Family Games</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h6  style="color: white;">Newsletter</h6>
+                    <p  style="color: white;">Subscribe to get updates on new games and picnic ideas.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="small mb-0"  style="color: white;">We'll never share your email with anyone else.</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0"  style="color: white;">&copy; 2025 Picnic Games. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white">Privacy Policy</a> | 
+                        <a href="#" class="text-white">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+            
+            // Back to top button
+            const backToTopButton = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('active');
+                } else {
+                    backToTopButton.classList.remove('active');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Popular locations data
+            const locations = [
+                {
+                    name: 'Central Park',
+                    city: 'New York, NY',
+                    image:'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+                    features: ['Picnic areas', 'Walking trails', 'Scenic views']
+                },
+                {
+                    name: 'Golden Gate Park',
+                    city: 'San Francisco, CA',
+                    image: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+                    features: ['Gardens', 'Museums', 'Playgrounds']
+                },
+                {
+                    name: 'Griffith Park',
+                    city: 'Los Angeles, CA',
+                    image:'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+                    features: ['Hiking trails', 'Zoo', 'Observatory']
+                }
+            ];
+            
+            // Populate popular locations
+            const popularLocations = document.getElementById('popularLocations');
+            locations.forEach(location => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <img src="${location.image}" class="card-img-top" alt="${location.name}" style="height: 200px; object-fit: cover;" onerror="this.src='https://placehold.co/800x400/d3d3d3/808080?text=Location+Image+Not+Available'">
+                        <div class="card-body">
+                            <h3 class="h5">${location.name}</h3>
+                            <p class="text-muted">${location.city}</p>
+                            <ul class="list-unstyled">
+                                ${location.features.map(feature => `<li><i class="fas fa-check text-primary me-2"></i>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                popularLocations.appendChild(col);
+            });
+            
+            // View itinerary buttons
+            document.querySelectorAll('.view-itinerary').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itineraryType = this.dataset.itinerary;
+                    // In a real app, you would navigate to a detailed itinerary page
+                    // For now, we'll just show an alert
+                    alert(`Loading ${itineraryType.replace('-', ' ')} itinerary...`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

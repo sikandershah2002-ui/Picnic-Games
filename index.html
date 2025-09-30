@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picnic Games - Fun Outdoor & Indoor Games for Everyone</title>
+    <meta name="description" content="Discover fun and engaging picnic games for all ages. Perfect for family gatherings, parties, and outdoor events. Easy to learn, fun to play!">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.classicgamesandpuzzles.com/images/Picnic_Basket.gif">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(4, 4, 4, 0.423), rgba(11, 11, 15, 0.347)), url('Images/Picnic-background-image-1.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 180px 0 100px;
+            margin-top: -76px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Features Section */
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            padding: 30px 20px;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(13, 110, 253, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #0b5ed7;
+            font-size: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background-color: #0b5ed7;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* Games Showcase */
+        .game-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .game-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover .game-image {
+            transform: scale(1.05);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 1;
+        }
+        
+        /* Testimonials */
+        .testimonial-card {
+            border: none;
+            border-radius: 15px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid #0b5ed7;
+        }
+        
+        .testimonial-quote {
+            font-style: italic;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .testimonial-quote:before,
+        .testimonial-quote:after {
+            content: '"';
+            font-size: 50px;
+            color: #0b5ed7;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .testimonial-quote:before {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .testimonial-quote:after {
+            bottom: -30px;
+            right: -10px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background:  #0b5ed7;
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+            .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: #333;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #0b5ed7;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/PicnicGames-Logo.png" alt="Picnic Games Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="itinerary.html">Itinerary</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="games.html" class="btn btn-primary">Play Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content" data-aos="fade-right">
+                    <h1 class="hero-title text-white">Fun Picnic Games for Everyone</h1>
+                    <p class="hero-subtitle">Discover the best outdoor and indoor games for your next gathering. Perfect for families, friends, and parties!</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="games.html" class="btn btn-primary btn-lg px-4">Explore Games</a>
+                        <a href="itinerary.html" class="btn btn-outline-light btn-lg px-4">Plan Your Picnic</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left">
+                    <div class="position-relative" style="padding-top: 20px;">
+                        <img src="Images/Picnic_image1.png" style="border-radius: 15px;" alt="People playing games" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary-soft text-primary mb-3">Why Choose Us</span>
+                <h2 class="section-title">Making Picnics More Fun</h2>
+                <p class="text-muted">We provide everything you need for an unforgettable picnic experience</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="h5 mb-3">100+ Games</h3>
+                        <p class="text-muted mb-0">Wide variety of games for all ages and group sizes, from classic to unique.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="h5 mb-3">Easy Planning</h3>
+                        <p class="text-muted mb-0">Pre-made itineraries and checklists to make your picnic planning a breeze.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="h5 mb-3">For Everyone</h3>
+                        <p class="text-muted mb-0">Games suitable for kids, families, and adults of all ages and abilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Games Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary-soft text-primary mb-3">Our Games</span>
+                <h2 class="section-title">Popular Picnic Games</h2>
+                <p class="text-muted">Check out some of our most loved games</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Game 1 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="game-card">
+                        <div class="position-relative">
+                            <img src="Images/Treasure-Hunt.jpg" class="game-image" alt="Treasure Hunt">
+                            <span class="badge bg-success game-badge">Outdoor</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h3 class="h5 mb-0">Treasure Hunt</h3>
+                                <span class="badge bg-primary-soft text-primary">Family</span>
+                            </div>
+                            <p class="text-muted small">An exciting adventure where teams follow clues to find hidden treasures.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><i class="far fa-clock text-muted me-1"></i> 30-60 mins</span>
+                                <a href="game-detail.html" class="btn btn-sm btn-outline-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="game-card">
+                        <div class="position-relative">
+                            <img src="Images/Sack-Race.jpg" class="game-image" alt="Sack Race">
+                            <span class="badge bg-success game-badge">Outdoor</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h3 class="h5 mb-0">Sack Race</h3>
+                                <span class="badge bg-primary-soft text-primary">Kids</span>
+                            </div>
+                            <p class="text-muted small">A classic race where participants hop forward while their legs are in a sack.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><i class="far fa-clock text-muted me-1"></i> 15-30 mins</span>
+                                <a href="game-detail.html" class="btn btn-sm btn-outline-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="game-card">
+                        <div class="position-relative">
+                            <img src="Images/Charades.jpg" class="game-image" alt="Charades">
+                            <span class="badge bg-warning text-dark game-badge">Indoor</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h3 class="h5 mb-0">Charades</h3>
+                                <span class="badge bg-primary-soft text-primary">All Ages</span>
+                            </div>
+                            <p class="text-muted small">A fun acting game where players act out words or phrases without speaking.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><i class="far fa-clock text-muted me-1"></i> 20-40 mins</span>
+                                <a href="game-detail.html" class="btn btn-sm btn-outline-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="games.html" class="btn btn-outline-primary">View All Games</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1992&q=80" style="border-radius: 15px;" alt="How it works" class="img-fluid">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="badge bg-primary-soft text-primary mb-3">How It Works</span>
+                    <h2 class="section-title text-start">Plan Your Perfect Picnic in 3 Easy Steps</h2>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary-soft text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">1</div>
+                        </div>
+                        <div class="ms-4">
+                            <h4 class="h5 mb-2">Choose Your Games</h4>
+                            <p class="text-muted mb-0">Browse our collection of games and select your favorites based on group size and preferences.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary-soft text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">2</div>
+                        </div>
+                        <div class="ms-4">
+                            <h4 class="h5 mb-2">Plan Your Itinerary</h4>
+                            <p class="text-muted mb-0">Use our pre-made itineraries or create your own schedule for the day.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary-soft text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">3</div>
+                        </div>
+                        <div class="ms-4">
+                            <h4 class="h5 mb-2">Gather & Play</h4>
+                            <p class="text-muted mb-0">Gather your friends and family, and enjoy a day full of fun and laughter!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="itinerary.html" class="btn btn-primary">Plan Your Picnic</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary-soft text-primary mb-3">Testimonials</span>
+                <h2 class="section-title">What People Are Saying</h2>
+                <p class="text-muted">Hear from our happy picnickers</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah M." class="testimonial-avatar">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote mb-4">These games made our family reunion unforgettable! The kids and adults all had a blast with the treasure hunt.</p>
+                        <h4 class="h6 mb-1">Sarah M.</h4>
+                        <p class="text-muted small">Family Picnic</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="James R." class="testimonial-avatar">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote mb-4">As a teacher, I used these games for our school picnic. The kids were engaged and had so much fun. Highly recommend!</p>
+                        <h4 class="h6 mb-1">James R.</h4>
+                        <p class="text-muted small">School Teacher</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma & Tom" class="testimonial-avatar">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote mb-4">We planned our entire company picnic using this website. The games were easy to set up and everyone had a great time!</p>
+                        <h4 class="h6 mb-1">Emma & Tom</h4>
+                        <p class="text-muted small">Event Planners</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <!-- <section class="cta-section">
+        <div class="cta-pattern"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center cta-content" data-aos="zoom-in">
+                    <h2 class="text-white mb-4">Ready to Plan Your Next Picnic?</h2>
+                    <p class="lead text-white-50 mb-5">Join thousands of happy picnickers who have made their gatherings more fun with our games and resources.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="games.html" class="btn btn-light btn-lg px-4">Explore Games</a>
+                        <a href="itinerary.html" class="btn btn-outline-light btn-lg px-4">Plan Itinerary</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5  style="color: white;">Picnic Games</h5>
+                    <p  style="color: white;">Making family time more fun and memorable with our collection of engaging games and activities.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://web.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/"><i class="fab fa-x"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6  style="color: white;">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white">Home</a></li>
+                        <li class="mb-2"><a href="games.html" class="text-white">Games</a></li>
+                        <li class="mb-2"><a href="itinerary.html" class="text-white">Itinerary</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6 style="color: white;">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="games.html?category=outdoor" class="text-white">Outdoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=indoor" class="text-white">Indoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=kids" class="text-white">Kids Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=family" class="text-white">Family Games</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h6  style="color: white;">Newsletter</h6>
+                    <p  style="color: white;">Subscribe to get updates on new games and picnic ideas.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="small mb-0"  style="color: white;">We'll never share your email with anyone else.</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0"  style="color: white;">&copy; 2025 Picnic Games. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white">Privacy Policy</a> | 
+                        <a href="#" class="text-white">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+            
+            // Back to top button
+            const backToTopButton = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('active');
+                } else {
+                    backToTopButton.classList.remove('active');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Add smooth scrolling to all links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

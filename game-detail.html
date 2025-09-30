@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details - Picnic Games</title>
+    <link rel="icon" type="image/png" href="https://www.classicgamesandpuzzles.com/images/Picnic_Basket.gif">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .game-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1992&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0 50px;
+            margin-top: -76px;
+            margin-bottom: 50px;
+        }
+
+        .game-meta {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .game-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--light);
+        }
+
+        .game-meta-item i {
+            color: var(--primary);
+        }
+
+        .materials-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .materials-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .game-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: #333;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .game-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/PicnicGames-Logo.png" alt="Picnic Games Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="games.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="itinerary.html">Itinerary</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Game Hero Section -->
+    <section class="game-hero" id="gameHero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 id="gameTitle" class="display-4 mb-3">Game Title</h1>
+                    <div class="game-meta justify-content-center">
+                        <div class="game-meta-item">
+                            <i class="far fa-clock"></i>
+                            <span id="gameTime">30-60 mins</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-users"></i>
+                            <span id="gamePlayers">2+ players</span>
+                        </div>
+                        <div class="game-meta-item">
+                            <i class="fas fa-tags"></i>
+                            <span id="gameCategory">Outdoor, Family</span>
+                        </div>
+                    </div>
+                    <p class="lead" id="gameDescription">Game description goes here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Details -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="h4 mb-4">How to Play</h2>
+                            <div class="instructions" id="gameInstructions">
+                                <!-- Instructions will be populated by JavaScript -->
+                            </div>
+
+                            <h3 class="h5 mt-5 mb-3">Tips & Variations</h3>
+                            <div id="gameTips">
+                                <!-- Tips will be populated by JavaScript -->
+                            </div>
+
+                            <div class="mt-5">
+                                <a href="#" class="btn btn-primary download-btn" id="downloadPdf">
+                                    <i class="fas fa-file-pdf me-2"></i>Download Game Instructions (PDF)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Related Games -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="h5 mb-4">You Might Also Like</h3>
+                            <div class="row" id="relatedGames">
+                                <!-- Related games will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3">Game Details</h3>
+                            <div class="mb-4">
+                                <img id="gameImage"
+                                    src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                                    alt="Game" class="img-fluid game-image">
+                            </div>
+
+                            <h4 class="h6 text-muted">Materials Needed</h4>
+                            <ul class="materials-list" id="gameMaterials">
+                                <!-- Materials will be populated by JavaScript -->
+                            </ul>
+
+                            <div class="mt-4">
+                                <h4 class="h6 text-muted">Categories</h4>
+                                <div class="d-flex flex-wrap gap-2" id="gameCategories">
+                                    <!-- Categories will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h4 class="h6 text-muted">Share This Game</h4>
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-outline-secondary btn-sm" id="copyLink">
+                                        <i class="fas fa-link"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Section (if available) -->
+                    <div class="card mb-4 d-none" id="videoSection">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3">Watch How to Play</h3>
+                            <div class="ratio ratio-16x9">
+                                <iframe id="gameVideo" src="" title="Game Video" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5  style="color: white;">Picnic Games</h5>
+                    <p  style="color: white;">Making family time more fun and memorable with our collection of engaging games and activities.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://web.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/"><i class="fab fa-x"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6  style="color: white;">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white">Home</a></li>
+                        <li class="mb-2"><a href="games.html" class="text-white">Games</a></li>
+                        <li class="mb-2"><a href="itinerary.html" class="text-white">Itinerary</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+                    <h6 style="color: white;">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="games.html?category=outdoor" class="text-white">Outdoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=indoor" class="text-white">Indoor Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=kids" class="text-white">Kids Games</a></li>
+                        <li class="mb-2"><a href="games.html?category=family" class="text-white">Family Games</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h6  style="color: white;">Newsletter</h6>
+                    <p  style="color: white;">Subscribe to get updates on new games and picnic ideas.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="small mb-0"  style="color: white;">We'll never share your email with anyone else.</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0"  style="color: white;">&copy; 2025 Picnic Games. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white">Privacy Policy</a> | 
+                        <a href="#" class="text-white">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Game data (in a real app, this would come from an API based on the URL parameter)
+        const gameData = {
+            id: 1,
+            title: 'Treasure Hunt',
+            description: 'An exciting outdoor adventure game where teams follow clues to find hidden treasures.',
+            image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+            category: 'outdoor',
+            subcategory: 'family',
+            players: '2-4 teams',
+            time: '30-60 mins',
+            materials: [
+                'Clues (prepared in advance)',
+                'Small prizes or treats',
+                'Paper and pens',
+                'Envelopes (optional)',
+                'Timer or stopwatch'
+            ],
+            instructions: [
+                'Prepare a series of clues that lead from one location to another. Each clue should be hidden at the location described in the previous clue.',
+                'Divide players into teams of 2-4 people each. Make sure each team has at least one person who can read if children are playing.',
+                'Give each team their first clue. You can have all teams start with the same clue or different starting points for less congestion.',
+                'Set a time limit (30-60 minutes is usually good) and let the hunt begin! Teams should follow the clues in order, with each clue leading to the next location.',
+                'The first team to reach the final destination and find the treasure wins! Consider having small prizes for all participants.'
+            ],
+            tips: [
+                'For younger children, use picture clues or simple riddles.',
+                'Make the difficulty appropriate for the age group playing.',
+                'Consider the safety of all locations, especially if playing in a public area.',
+                'Have a backup plan for bad weather if playing outdoors.',
+                'Take photos of where you hide the clues in case any go missing.'
+            ],
+            video: 'https://www.youtube.com/embed/trWcbpbzLTs?si=7WsPogsKbrJDNpil',
+            relatedGames: [
+                { id: 2, title: 'Scavenger Hunt', image: 'https://teambuildinghub.com/wp-content/uploads/2022/09/team-members-participating-in-scavenger-hunt.webp', category: 'outdoor' },
+                { id: 3, title: 'Sack Race', image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80', category: 'outdoor' },
+                { id: 4, title: 'Charades', image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80', category: 'indoor' },
+                { id: 4, title: 'Charades', image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80', category: 'indoor' }
+            ]
+        };
+
+        // Get game ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameId = parseInt(urlParams.get('game_id')) || 1;
+
+        // In a real app, you would fetch the game data based on the ID
+        // For this example, we'll use the hardcoded data
+        const game = gameData;
+
+        // Populate the page with game data
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set page title
+            document.title = `${game.title} - Picnic Games`;
+
+            // Hero section
+            document.getElementById('gameTitle').textContent = game.title;
+            document.getElementById('gameDescription').textContent = game.description;
+            document.getElementById('gameTime').textContent = game.time;
+            document.getElementById('gamePlayers').textContent = game.players;
+            document.getElementById('gameCategory').textContent = `${game.category.charAt(0).toUpperCase() + game.category.slice(1)}, ${game.subcategory.charAt(0).toUpperCase() + game.subcategory.slice(1)}`;
+
+            // Set hero background image
+            const heroSection = document.getElementById('gameHero');
+            heroSection.style.setProperty('--hero-bg', `url('${game.image}')`);
+
+            // Game image
+            document.getElementById('gameImage').src = game.image;
+            document.getElementById('gameImage').alt = game.title;
+
+            // Materials
+            const materialsList = document.getElementById('gameMaterials');
+            game.materials.forEach(material => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle text-success"></i> ${material}`;
+                materialsList.appendChild(li);
+            });
+
+            // Categories
+            const categoriesContainer = document.getElementById('gameCategories');
+            [game.category, game.subcategory].forEach(category => {
+                const span = document.createElement('span');
+                span.className = 'badge bg-light text-dark';
+                span.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                categoriesContainer.appendChild(span);
+            });
+
+            // Instructions
+            const instructionsContainer = document.getElementById('gameInstructions');
+            game.instructions.forEach((step, index) => {
+                const div = document.createElement('div');
+                div.className = 'mb-3';
+                div.innerHTML = `
+                    <div class="d-flex">
+                        <div class="me-3 fw-bold text-primary">${index + 1}.</div>
+                        <div>${step}</div>
+                    </div>
+                `;
+                instructionsContainer.appendChild(div);
+            });
+
+            // Tips
+            const tipsContainer = document.getElementById('gameTips');
+            game.tips.forEach(tip => {
+                const div = document.createElement('div');
+                div.className = 'd-flex mb-2';
+                div.innerHTML = `
+                    <div class="me-2">•</div>
+                    <div>${tip}</div>
+                `;
+                tipsContainer.appendChild(div);
+            });
+
+            // Related games
+            const relatedGamesContainer = document.getElementById('relatedGames');
+            game.relatedGames.forEach(relatedGame => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-6 mb-3';
+                col.innerHTML = `
+                    <a href="game-detail.html?game_id=${relatedGame.id}" class="text-decoration-none text-dark">
+                        <div class="card h-100">
+                            <img src="${relatedGame.image}" class="card-img-top" alt="${relatedGame.title}" onerror="this.src='https://placehold.co/1200x800/d3d3d3/808080?text=Game+Image'">
+                            <div class="card-body p-2">
+                                <h6 class="card-title mb-0 text-truncate">${relatedGame.title}</h6>
+                                <small class="text-muted">${relatedGame.category}</small>
+                            </div>
+                        </div>
+                    </a>
+                `;
+                relatedGamesContainer.appendChild(col);
+            });
+
+            // Set up video if available
+            if (game.video) {
+                const videoSection = document.getElementById('videoSection');
+                const videoIframe = document.getElementById('gameVideo');
+                videoIframe.src = game.video;
+                videoSection.classList.remove('d-none');
+            }
+
+            // Set up download button
+            document.getElementById('downloadPdf').href = `How to Play.pdf`;
+
+            // Copy link functionality
+            document.getElementById('copyLink').addEventListener('click', function (e) {
+                e.preventDefault();
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    const tooltip = new bootstrap.Tooltip(this, {
+                        title: 'Link copied!',
+                        trigger: 'manual'
+                    });
+                    tooltip.show();
+                    setTimeout(() => tooltip.hide(), 2000);
+                });
+            });
+
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+        });
+    </script>
+</body>
+
+</html>
